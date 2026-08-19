@@ -50,7 +50,7 @@
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400"
             >Semi-Monthly Paycheck</span
           >
-          <h3 class="text-2xl font-bold text-blue-400 mt-2">{{ semiMonthlyPay() | currency }}</h3>
+          <h3 class="text-2xl font-bold text-blue-400 mt-2">~{{ semiMonthlyPay() | currency }}</h3>
         </div>
         <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl">
           <i class="pi pi-clock text-xl"></i>
@@ -59,15 +59,15 @@
       <p class="text-xs text-slate-500 mt-4">Paid 2x per month (24 paychecks/yr)</p>
     </p-card>
 
-    <!-- Card 3: Creative Daily Earn Rate -->
+    <!-- Estimate Yearly Take Home -->
     <p-card styleClass="shadow-sm border border-slate-800 rounded-2xl bg-slate-900">
       <div class="flex justify-between items-start">
         <div>
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-400"
-            >Daily Earn Rate</span
+            >Estimated Yearly Take Home</span
           >
           <h3 class="text-2xl font-bold text-purple-400 mt-2">
-            {{ annualProjection() | currency }}
+            ~{{ annualProjection() | currency }}
           </h3>
         </div>
         <div class="p-3 bg-purple-500/10 text-purple-400 rounded-xl">
@@ -76,5 +76,20 @@
       </div>
       <p class="text-xs text-slate-500 mt-4">Estimated earnings per calendar day</p>
     </p-card>
+  </div>
+
+  <!-- Repositioned & Spaced Action Bar -->
+  <div class="flex items-center justify-center mt-8">
+    @if (isBringHomeFilled()) {
+      <p-button
+        styleClass="bg-emerald-600 hover:bg-emerald-500 border-none text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg transition-all flex items-center gap-2"
+        (onClick)="onClickContinue()"
+      >
+        Continue to Budgeting <i class="pi pi-arrow-right text-sm"></i>
+      </p-button>
+      @if (clickedTester) {
+        <div>Clicked!</div>
+      }
+    }
   </div>
 </div>

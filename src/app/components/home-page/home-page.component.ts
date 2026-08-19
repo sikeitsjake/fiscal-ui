@@ -27,4 +27,16 @@ export class HomeComponent {
   monthlyPay = signal<number>(0);
   semiMonthlyPay = computed(() => this.monthlyPay() / 2);
   annualProjection = computed(() => this.monthlyPay() * 12);
+
+  clickedTester: boolean = false;
+
+  isBringHomeFilled(): boolean {
+    const value = this.monthlyPay();
+    return value !== null && value !== undefined && value !== 0 && !Number.isNaN(value);
+  }
+
+  onClickContinue(): void {
+    this.clickedTester = !this.clickedTester;
+    return;
+  }
 }
