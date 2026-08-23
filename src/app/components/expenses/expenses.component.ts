@@ -4,11 +4,19 @@ import { RouterLink } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { Expense, ExpenseObjectComponent } from '../expense-object/expense-object.component';
+import { AddExpenseModalComponent } from '../add-expense-modal/add-expense-modal.component';
 
 @Component({
   selector: 'app-expenses',
   standalone: true,
-  imports: [CommonModule, RouterLink, CardModule, ButtonModule, ExpenseObjectComponent],
+  imports: [
+    CommonModule,
+    RouterLink,
+    CardModule,
+    ButtonModule,
+    ExpenseObjectComponent,
+    AddExpenseModalComponent,
+  ],
   templateUrl: './expenses.component.html',
   styleUrls: ['./expenses.component.css'],
 })
@@ -44,5 +52,17 @@ export class ExpensesComponent {
     this.expenses = this.expenses.filter((_, currentIndex) => currentIndex !== index);
   }
 
-  addExpense(): void {}
+  isAddExpenseModalOpen = false;
+
+  openAddExpenseModal(): void {
+    this.isAddExpenseModalOpen = true;
+  }
+
+  closeAddExpenseModal(): void {
+    this.isAddExpenseModalOpen = false;
+  }
+
+  addExpense(expense: Expense): void {
+    this.expenses = [...this.expenses, expense];
+  }
 }
