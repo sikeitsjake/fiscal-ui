@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CardModule } from 'primeng/card';
@@ -27,7 +27,8 @@ export class ExpensesComponent {
   private router = inject(Router);
   readonly financeState = inject(FinanceStateService);
 
-  isAddExpenseModalOpen = false;
+  readonly isAddExpenseModalOpen = signal(false);
+  readonly addExpenseError = signal<string | null>(null);
 
   expenses = this.financeState.expenses;
 
@@ -44,17 +45,24 @@ export class ExpensesComponent {
   }
 
   openAddExpenseModal(): void {
-    this.isAddExpenseModalOpen = true;
+    this.addExpenseError.set(null);
+    this.isAddExpenseModalOpen.set(true);
     return;
   }
 
   closeAddExpenseModal(): void {
-    this.isAddExpenseModalOpen = false;
+    this.isAddExpenseModalOpen.set(false);
     return;
   }
 
   async addExpense(expense: Expense): Promise<void> {
-    await this.financeState.addExpense(expense);
+    this.addExpenseError.set(null);
+    try {
+      await this.financeState.addExpense(expense);
+      this.closeAddExpenseModal();
+    } catch {
+      this.addExpenseError.set('Unable to add this expense. Please try again.');
+    }
   }
 
   onClickContinue(): void {

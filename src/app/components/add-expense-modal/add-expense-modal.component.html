@@ -164,6 +164,9 @@
       </div>
 
       <div class="modal__actions">
+        @if (saveError()) {
+          <span class="modal__error" role="alert">{{ saveError() }}</span>
+        }
         <button type="button" class="modal__cancel" [disabled]="closing()" (click)="close()">
           Cancel
         </button>

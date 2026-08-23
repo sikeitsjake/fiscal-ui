@@ -7,7 +7,7 @@
       </div>
 
       <div class="flex items-center gap-4">
-        <button class="app-action-primary" (click)="openAddExpenseModal()">
+        <button type="button" class="app-action-primary" (click)="openAddExpenseModal()">
           <i class="pi pi-plus"></i>
           <span class="ml-1">Add expense</span>
         </button>
@@ -45,9 +45,10 @@
       }
     </div>
 
-    @if (isAddExpenseModalOpen) {
+    @if (isAddExpenseModalOpen()) {
       <app-add-expense-modal
         [isSaving]="financeState.saving()"
+        [saveError]="addExpenseError()"
         (expenseAdded)="addExpense($event)"
         (closed)="closeAddExpenseModal()"
       />
