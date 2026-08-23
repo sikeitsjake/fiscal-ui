@@ -1,4 +1,4 @@
-<div class="p-6 lg:p-8 bg-slate-950 min-h-screen text-slate-100">
+<div class="p-6 lg:p-8 bg-slate-950 min-h-screen text-slate-100 relative">
   <!-- Dashboard Header -->
   <div class="mb-8">
     <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Fiscal</h1>
@@ -78,17 +78,21 @@
     </p-card>
   </div>
 
-  <!-- Repositioned & Spaced Action Bar -->
-  <div class="flex items-center justify-center mt-8">
+  <!-- Floating Bottom-Right Action Bar -->
+  <div class="fixed bottom-6 right-6 z-50 flex items-center gap-3">
     @if (isBringHomeFilled()) {
       <p-button
-        styleClass="bg-emerald-600 hover:bg-emerald-500 border-none text-white px-6 py-2.5 rounded-xl font-semibold shadow-lg transition-all flex items-center gap-2"
+        styleClass="bg-emerald-600 hover:bg-emerald-500 border-none text-white px-6 py-2.5 rounded-xl font-semibold shadow-xl transition-all flex items-center gap-2"
         (onClick)="onClickContinue()"
       >
         Continue to Budgeting <i class="pi pi-arrow-right text-sm"></i>
       </p-button>
       @if (clickedTester) {
-        <div>Clicked!</div>
+        <div
+          class="bg-slate-900 border border-slate-800 text-slate-100 px-3 py-2 rounded-xl text-sm shadow-md"
+        >
+          Clicked!
+        </div>
       }
     }
   </div>

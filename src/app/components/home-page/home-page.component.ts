@@ -6,15 +6,6 @@ import { TableModule } from 'primeng/table';
 import { ChartModule } from 'primeng/chart';
 import { FormsModule } from '@angular/forms';
 
-interface Transaction {
-  id: number;
-  description: string;
-  category: string;
-  amount: number;
-  date: string;
-  type: 'income' | 'expense';
-}
-
 @Component({
   selector: 'app-home-page',
   standalone: true,
