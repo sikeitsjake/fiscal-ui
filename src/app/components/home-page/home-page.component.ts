@@ -1,10 +1,11 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { ChartModule } from 'primeng/chart';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home-page',
@@ -14,6 +15,9 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './home-page.component.css',
 })
 export class HomeComponent {
+  // Router instance for navigation
+  private router = inject(Router);
+
   // Signals for financial summary data
   monthlyPay = signal<number>(0);
   semiMonthlyPay = computed(() => this.monthlyPay() / 2);
@@ -27,7 +31,7 @@ export class HomeComponent {
   }
 
   onClickContinue(): void {
-    this.clickedTester = !this.clickedTester;
+    this.router.navigate(['/expenses']);
     return;
   }
 }
