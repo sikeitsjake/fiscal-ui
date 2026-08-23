@@ -65,4 +65,6 @@ export class ExpensesComponent {
   addExpense(expense: Expense): void {
     this.expenses = [...this.expenses, expense];
   }
+
+  onClickContinue(): void {}
 }
