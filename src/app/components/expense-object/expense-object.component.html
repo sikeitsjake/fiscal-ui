@@ -1,0 +1,124 @@
+<article class="expense-card">
+  @if (editing()) {
+    <form class="expense-form" (ngSubmit)="saveEditing()">
+      <div class="expense-card__form-header">
+        <h2>Edit expense</h2>
+        <button
+          type="button"
+          class="expense-card__icon-button"
+          aria-label="Remove expense"
+          title="Remove expense"
+          (click)="removeExpense()"
+        >
+          <i class="pi pi-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <label>
+        Name
+        <input name="name" [(ngModel)]="draft.name" required />
+      </label>
+      <label>
+        Company
+        <input name="company" [(ngModel)]="draft.company" required />
+      </label>
+      <div class="expense-form__split">
+        <label>
+          Monthly amount
+          <input
+            name="amount"
+            type="number"
+            min="0"
+            step="0.01"
+            [(ngModel)]="draft.amount"
+            required
+          />
+        </label>
+        <label>
+          Next payment
+          <input name="dueDate" type="date" [(ngModel)]="draft.dueDate" required />
+        </label>
+      </div>
+      <div class="expense-form__split">
+        <label>
+          Category
+          <input name="category" [(ngModel)]="draft.category" required />
+        </label>
+        <label>
+          Frequency
+          <input name="frequency" [(ngModel)]="draft.frequency" required />
+        </label>
+      </div>
+      <label>
+        Payment method
+        <input name="paymentMethod" [(ngModel)]="draft.paymentMethod" required />
+      </label>
+      <label>
+        Notes
+        <textarea name="notes" rows="2" [(ngModel)]="draft.notes"></textarea>
+      </label>
+
+      <div class="expense-form__actions">
+        <button type="button" class="expense-form__cancel" (click)="cancelEditing()">Cancel</button>
+        <button type="submit" class="expense-form__save">Save changes</button>
+      </div>
+    </form>
+  } @else {
+    <div class="expense-card__topline">
+      <div class="expense-card__identity">
+        <div class="expense-card__icon" aria-hidden="true">
+          <i class="pi pi-wallet"></i>
+        </div>
+        <div>
+          <h2>{{ expense().name }}</h2>
+          <p>{{ expense().company }}</p>
+        </div>
+      </div>
+      <div class="expense-card__actions">
+        <span class="expense-card__category">{{ expense().category }}</span>
+        <button
+          type="button"
+          class="expense-card__icon-button"
+          aria-label="Edit expense"
+          title="Edit expense"
+          (click)="startEditing()"
+        >
+          <i class="pi pi-pencil" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          class="expense-card__icon-button expense-card__icon-button--danger"
+          aria-label="Remove expense"
+          title="Remove expense"
+          (click)="removeExpense()"
+        >
+          <i class="pi pi-times" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="expense-card__amount">
+      <span class="expense-card__label">Monthly amount</span>
+      <strong>{{ expense().amount | currency }}</strong>
+    </div>
+
+    <dl class="expense-card__details">
+      <div>
+        <dt><i class="pi pi-calendar" aria-hidden="true"></i> Next payment</dt>
+        <dd>{{ expense().dueDate | date: 'MMM d, y' }}</dd>
+      </div>
+      <div>
+        <dt><i class="pi pi-refresh" aria-hidden="true"></i> Frequency</dt>
+        <dd>{{ expense().frequency }}</dd>
+      </div>
+      <div>
+        <dt><i class="pi pi-credit-card" aria-hidden="true"></i> Paid with</dt>
+        <dd>{{ expense().paymentMethod }}</dd>
+      </div>
+    </dl>
+
+    @if (expense().notes) {
+      <p class="expense-card__notes">{{ expense().notes }}</p>
+    }
+  }
+</article>

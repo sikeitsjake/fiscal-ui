@@ -3,12 +3,46 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
+import { Expense, ExpenseObjectComponent } from '../expense-object/expense-object.component';
 
 @Component({
   selector: 'app-expenses',
   standalone: true,
-  imports: [CommonModule, RouterLink, CardModule, ButtonModule],
+  imports: [CommonModule, RouterLink, CardModule, ButtonModule, ExpenseObjectComponent],
   templateUrl: './expenses.component.html',
   styleUrls: ['./expenses.component.css'],
 })
-export class ExpensesComponent {}
+export class ExpensesComponent {
+  expenses: Expense[] = [
+    {
+      name: 'Electricity Bill',
+      company: 'Utility Company',
+      amount: 100,
+      dueDate: '2023-07-15',
+      category: 'Utilities',
+      frequency: 'Monthly',
+      paymentMethod: 'Credit Card',
+    },
+    {
+      name: 'Electricity Bill',
+      company: 'Utility Company',
+      amount: 100,
+      dueDate: '2023-07-15',
+      category: 'Utilities',
+      frequency: 'Monthly',
+      paymentMethod: 'Credit Card',
+    },
+  ];
+
+  updateExpense(index: number, expense: Expense): void {
+    this.expenses = this.expenses.map((currentExpense, currentIndex) =>
+      currentIndex === index ? expense : currentExpense,
+    );
+  }
+
+  removeExpense(index: number): void {
+    this.expenses = this.expenses.filter((_, currentIndex) => currentIndex !== index);
+  }
+
+  addExpense(): void {}
+}
