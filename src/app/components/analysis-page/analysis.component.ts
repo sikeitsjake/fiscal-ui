@@ -5,6 +5,7 @@ import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 import { ChartModule } from 'primeng/chart';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { FinanceStateService } from '../../services/finance-state.service';
 import { Expense } from '../expense-object/expense-object.component';
 
@@ -18,6 +19,7 @@ import { Expense } from '../expense-object/expense-object.component';
 export class AnalysisComponent {
   //Router for navigation
   private router = inject(Router);
+  private readonly auth = inject(AuthService);
   readonly financeState = inject(FinanceStateService);
   readonly expenses = this.financeState.expenses;
   readonly income = this.financeState.monthlyIncome;
@@ -105,5 +107,13 @@ export class AnalysisComponent {
 
   formatPercent(value: number): string {
     return `${Math.round(value * 100)}%`;
+  }
+
+  async signOut(): Promise<void> {
+    try {
+      await this.auth.logout();
+    } finally {
+      await this.router.navigate(['/login']);
+    }
   }
 }

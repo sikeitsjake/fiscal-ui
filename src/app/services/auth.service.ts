@@ -22,9 +22,20 @@ export class AuthService {
     return true;
   }
 
-  logout(): void {
-    this.accessToken = null;
-    this.authenticated.set(false);
+  async logout(): Promise<void> {
+    const accessToken = this.accessToken;
+    try {
+      if (accessToken) {
+        await fetch(`${API_BASE_URL}/auth/signout`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+      }
+    } catch {
+    } finally {
+      this.accessToken = null;
+      this.authenticated.set(false);
+    }
   }
 
   getAccessToken(): string | null {
