@@ -6,6 +6,7 @@ import { TableModule } from 'primeng/table';
 import { ChartModule } from 'primeng/chart';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { FinanceStateService } from '../../services/finance-state.service';
 
 @Component({
   selector: 'app-home-page',
@@ -17,9 +18,10 @@ import { Router } from '@angular/router';
 export class HomeComponent {
   // Router instance for navigation
   private router = inject(Router);
+  private financeState = inject(FinanceStateService);
 
   // Signals for financial summary data
-  monthlyPay = signal<number>(0);
+  monthlyPay = this.financeState.monthlyIncome;
   semiMonthlyPay = computed(() => this.monthlyPay() / 2);
   annualProjection = computed(() => this.monthlyPay() * 12);
 
@@ -33,5 +35,9 @@ export class HomeComponent {
   onClickContinue(): void {
     this.router.navigate(['/expenses']);
     return;
+  }
+
+  updateMonthlyPay(value: number): void {
+    this.financeState.setMonthlyIncome(value);
   }
 }
