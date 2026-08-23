@@ -28,8 +28,10 @@ export class AnalysisComponent {
     return monthlyIncome > 0 ? Math.max(0, this.remaining() / monthlyIncome) : 0;
   });
   readonly largestExpense = computed(() =>
-    this.expenses().reduce((largest, expense) =>
-      !largest || expense.amount > largest.amount ? expense : largest, null as Expense | null),
+    this.expenses().reduce(
+      (largest, expense) => (!largest || expense.amount > largest.amount ? expense : largest),
+      null as Expense | null,
+    ),
   );
   readonly categoryTotals = computed(() => {
     const totals = new Map<string, number>();
@@ -41,30 +43,65 @@ export class AnalysisComponent {
   });
   readonly categoryChartData = computed(() => ({
     labels: this.categoryTotals().map(([category]) => category),
-    datasets: [{ data: this.categoryTotals().map(([, amount]) => amount), backgroundColor: ['#34d399', '#fbbf24', '#60a5fa', '#f87171', '#a78bfa', '#fb7185'], borderColor: '#0f172a', borderWidth: 4 }],
+    datasets: [
+      {
+        data: this.categoryTotals().map(([, amount]) => amount),
+        backgroundColor: ['#34d399', '#fbbf24', '#60a5fa', '#f87171', '#a78bfa', '#fb7185'],
+        borderColor: '#0f172a',
+        borderWidth: 4,
+      },
+    ],
   }));
   readonly incomeChartData = computed(() => ({
     labels: ['Committed expenses', 'Available after expenses'],
-    datasets: [{ data: [this.totalExpenses(), Math.max(0, this.remaining())], backgroundColor: ['#fbbf24', '#34d399'], borderColor: '#0f172a', borderWidth: 4 }],
+    datasets: [
+      {
+        data: [this.totalExpenses(), Math.max(0, this.remaining())],
+        backgroundColor: ['#fbbf24', '#34d399'],
+        borderColor: '#0f172a',
+        borderWidth: 4,
+      },
+    ],
   }));
   readonly doughnutOptions = {
     responsive: true,
     maintainAspectRatio: false,
-    plugins: { legend: { position: 'bottom' as const, labels: { color: '#cbd5e1', padding: 18, usePointStyle: true } } },
+    plugins: {
+      legend: {
+        position: 'bottom' as const,
+        labels: { color: '#cbd5e1', padding: 18, usePointStyle: true },
+      },
+    },
   };
   readonly barChartData = computed(() => ({
     labels: this.categoryTotals().map(([category]) => category),
-    datasets: [{ label: 'Monthly spend', data: this.categoryTotals().map(([, amount]) => amount), backgroundColor: '#60a5fa', borderRadius: 6, barThickness: 24 }],
+    datasets: [
+      {
+        label: 'Monthly spend',
+        data: this.categoryTotals().map(([, amount]) => amount),
+        backgroundColor: '#60a5fa',
+        borderRadius: 6,
+        barThickness: 24,
+      },
+    ],
   }));
   readonly barChartOptions = {
     responsive: true,
     maintainAspectRatio: false,
     scales: {
       x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-      y: { beginAtZero: true, ticks: { color: '#94a3b8', callback: (value: string | number) => `$${value}` }, grid: { color: '#1e293b' } },
+      y: {
+        beginAtZero: true,
+        ticks: { color: '#94a3b8', callback: (value: string | number) => `$${value}` },
+        grid: { color: '#1e293b' },
+      },
     },
     plugins: { legend: { display: false } },
   };
+
+  constructor() {
+    void this.financeState.load();
+  }
 
   formatPercent(value: number): string {
     return `${Math.round(value * 100)}%`;

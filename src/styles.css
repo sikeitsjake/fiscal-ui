@@ -289,3 +289,52 @@ textarea:focus-visible {
     font-size: 1.65rem;
   }
 }
+
+@media (min-width: 1001px) {
+  .analysis-page {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  .breakdown-name {
+    min-width: 0;
+  }
+
+  .breakdown-name strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 760px) {
+  .analysis-page {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .analysis-header {
+    margin-bottom: 0.65rem;
+  }
+
+  .metric-card {
+    min-height: 96px;
+    padding: 0.8rem;
+  }
+
+  .chart-grid,
+  .breakdown-section {
+    margin-top: 0.65rem;
+  }
+
+  .bar-chart,
+  .donut-chart {
+    height: 160px;
+  }
+
+  .breakdown-list {
+    max-height: 4.5rem;
+  }
+}

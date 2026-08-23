@@ -54,7 +54,7 @@ export class LoginComponent {
         return;
       }
 
-      this.router.navigate(['/']);
+      await this.router.navigate(['/']);
     } catch (error) {
       this.invalidCredentials.set(true);
       this.message.set(error instanceof Error ? error.message : 'Authentication failed.');

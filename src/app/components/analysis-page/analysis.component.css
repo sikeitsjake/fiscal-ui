@@ -1,17 +1,8 @@
-:host {
-  display: block;
-  min-height: 100vh;
-  background: var(--fiscal-page);
-}
-
 .analysis-page {
-  max-width: none;
   padding: 2rem clamp(1rem, 4vw, 3.5rem) 2.5rem;
-  color: var(--fiscal-ink);
 }
 
 .analysis-header,
-.panel-heading,
 .section-heading {
   display: flex;
   align-items: flex-start;
@@ -31,7 +22,7 @@
 }
 
 .analysis-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: 1rem;
 }
 
 .eyebrow {
@@ -97,8 +88,8 @@ h2 {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1.1rem;
 }
 
 .status-banner--warning {
@@ -141,10 +132,11 @@ h2 {
 }
 .metric-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 .metric-card {
-  min-height: 142px;
-  padding: 1.35rem;
+  min-height: 112px;
+  padding: 1rem;
   border-top: 3px solid var(--fiscal-primary);
 }
 .metric-card--spend {
@@ -169,7 +161,7 @@ h2 {
 }
 .metric-card strong {
   display: block;
-  margin: 0.8rem 0 0.45rem;
+  margin: 0.55rem 0 0.3rem;
   color: var(--fiscal-ink);
   font-size: 1.75rem;
 }
@@ -179,12 +171,13 @@ h2 {
 
 .chart-grid {
   grid-template-columns: 1.4fr 1fr 1fr;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
+  gap: 1rem;
 }
 .panel,
 .breakdown-section {
   min-width: 0;
-  padding: 1.5rem;
+  padding: 1rem;
 }
 .panel-kicker,
 .section-heading > span {
@@ -193,8 +186,8 @@ h2 {
 }
 .bar-chart,
 .donut-chart {
-  margin-top: 1.25rem;
-  height: 280px;
+  margin-top: 0.8rem;
+  height: 205px;
 }
 
 .bar-chart,
@@ -211,7 +204,7 @@ h2 {
 }
 
 .breakdown-section {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
 }
 .section-heading {
   align-items: center;
@@ -220,8 +213,10 @@ h2 {
 }
 .breakdown-list {
   display: grid;
-  gap: 1.2rem;
-  padding-top: 1.3rem;
+  gap: 0.7rem;
+  max-height: 6.5rem;
+  overflow-y: auto;
+  padding-top: 0.8rem;
 }
 .breakdown-row {
   display: grid;
@@ -309,6 +304,9 @@ h2 {
 
 @media (max-width: 640px) {
   .analysis-page {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
     padding-top: 1.25rem;
   }
   .analysis-header {
@@ -360,5 +358,9 @@ h2 {
   .donut-chart {
     height: 220px;
     min-height: 220px;
+  }
+  .breakdown-list {
+    max-height: none;
+    overflow: visible;
   }
 }

@@ -13,6 +13,8 @@ export class FinanceStateService {
     this.expenses().reduce((total, expense) => total + Number(expense.amount || 0), 0),
   );
   readonly remainingIncome = computed(() => this.monthlyIncome() - this.totalExpenses());
+  private loadPromise: Promise<void> | null = null;
+  private hasLoaded = false;
 
   constructor(
     private readonly api: FinanceApiService,
@@ -23,22 +25,41 @@ export class FinanceStateService {
     if (!this.auth.isAuthenticated()) {
       this.monthlyIncome.set(0);
       this.expenses.set([]);
+      this.hasLoaded = false;
       return;
     }
 
-    this.loading.set(true);
-    try {
-      const finance = await this.api.getFinance();
-      this.monthlyIncome.set(finance.monthlyIncome);
-      this.expenses.set(finance.expenses);
-    } finally {
-      this.loading.set(false);
+    if (this.hasLoaded) {
+      return;
     }
+
+    if (this.loadPromise) {
+      return this.loadPromise;
+    }
+
+    this.loading.set(true);
+    this.loadPromise = this.api
+      .getFinance()
+      .then((finance) => {
+        this.monthlyIncome.set(finance.monthlyIncome);
+        this.expenses.set(finance.expenses);
+        this.hasLoaded = true;
+      })
+      .finally(() => {
+        this.loading.set(false);
+        this.loadPromise = null;
+      });
+
+    return this.loadPromise;
   }
 
-  async setMonthlyIncome(value: number): Promise<void> {
+  updateMonthlyIncome(value: number): void {
     const monthlyIncome = Number(value) || 0;
     this.monthlyIncome.set(monthlyIncome);
+  }
+
+  async saveMonthlyIncome(): Promise<void> {
+    const monthlyIncome = this.monthlyIncome();
     this.saving.set(true);
     try {
       await this.api.saveBudget(monthlyIncome);

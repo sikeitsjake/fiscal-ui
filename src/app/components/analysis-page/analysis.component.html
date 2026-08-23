@@ -17,33 +17,6 @@
     >
   </header>
 
-  <section
-    class="status-banner"
-    [class.status-banner--warning]="remaining() < 0"
-    aria-live="polite"
-  >
-    <div class="status-icon">
-      <i
-        class="pi"
-        [class.pi-check-circle]="remaining() >= 0"
-        [class.pi-exclamation-triangle]="remaining() < 0"
-        aria-hidden="true"
-      ></i>
-    </div>
-    <div>
-      <strong>{{
-        remaining() >= 0
-          ? 'Your month is currently balanced'
-          : 'Your commitments exceed your income'
-      }}</strong>
-      <span>{{
-        remaining() >= 0
-          ? 'You have room to save, invest, or spend intentionally.'
-          : 'Review the largest commitments below to bring your plan back into balance.'
-      }}</span>
-    </div>
-  </section>
-
   <section class="metric-grid" aria-label="Monthly summary">
     <article class="metric-card metric-card--income">
       <span class="metric-label">Monthly net income</span>

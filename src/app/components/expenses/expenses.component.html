@@ -12,8 +12,8 @@
           <span class="ml-1">Add expense</span>
         </button>
 
-        <a routerLink="/" class="app-action-link">
-          <i class="pi pi-arrow-left"></i> Back to Income
+        <a routerLink="/" [queryParams]="{ editIncome: true }" class="app-action-link">
+          <i class="pi pi-arrow-left"></i> Edit Income
         </a>
       </div>
     </div>
