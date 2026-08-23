@@ -1,26 +1,27 @@
-<div class="p-6 lg:p-8 bg-slate-950 min-h-screen text-slate-100 flex flex-col justify-between">
+<div class="app-page-shell">
   <div>
-    <!-- Dashboard Header -->
-    <div class="mb-8">
-      <h1 class="text-3xl font-extrabold text-slate-100 tracking-tight">Fiscal</h1>
-      <p class="text-slate-400 text-sm mt-1">Figure out what you're really spending.</p>
-    </div>
+    <header class="app-page-header">
+      <div>
+        <h1 class="app-page-title">Fiscal</h1>
+        <p class="app-page-subtitle">Figure out what you're really spending.</p>
+      </div>
+    </header>
 
     <!-- Bring-Home Pay Input Bar -->
     <div
-      class="mb-8 p-6 bg-slate-900 border border-slate-800 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+      class="app-surface mb-8 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
     >
       <div>
-        <h2 class="text-lg font-bold text-slate-100">Monthly Bring-Home Pay</h2>
-        <p class="text-slate-400 text-sm">Input your net monthly income below.</p>
+        <h2>Monthly Bring-Home Pay</h2>
+        <p class="app-page-subtitle">Input your net monthly income below.</p>
       </div>
       <div class="flex items-center gap-3 w-full md:w-auto">
         <span class="text-slate-400 font-semibold text-lg">$</span>
         <input
           type="number"
           [ngModel]="monthlyPay()"
-          (ngModelChange)="monthlyPay.set($event)"
-          class="bg-slate-950 border border-slate-700 text-slate-100 px-4 py-2 rounded-xl focus:outline-none focus:border-emerald-500 font-semibold text-lg w-full md:w-48 shadow-inner"
+          (ngModelChange)="updateMonthlyPay($event)"
+          class="app-form-control px-4 py-2 font-semibold text-lg w-full md:w-48"
           placeholder="0"
         />
       </div>
@@ -82,13 +83,9 @@
     </div>
   </div>
 
-  <!-- Standardized Bottom-Left Action Bar -->
-  <div class="mt-12 flex items-center gap-3 justify-end">
+  <footer class="app-page-footer">
     @if (isBringHomeFilled()) {
-      <p-button
-        styleClass="bg-emerald-600 hover:bg-emerald-500 border-none text-white px-6 py-2.5 rounded-xl font-semibold shadow-xl transition-all flex items-center gap-2 cursor-pointer"
-        (onClick)="onClickContinue()"
-      >
+      <p-button styleClass="app-action-primary" (onClick)="onClickContinue()">
         Continue to Budgeting <i class="pi pi-arrow-right text-sm"></i>
       </p-button>
       @if (clickedTester) {
@@ -99,5 +96,5 @@
         </div>
       }
     }
-  </div>
+  </footer>
 </div>

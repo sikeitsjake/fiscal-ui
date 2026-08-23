@@ -1,0 +1,156 @@
+<main class="analysis-page app-page-shell">
+  <header class="analysis-header">
+    <div>
+      <h1>Know where your money goes.</h1>
+      <p class="analysis-subtitle">
+        A clear view of income, commitments, and the room left in your month.
+      </p>
+    </div>
+    <a routerLink="/expenses" class="back-link app-action-link"
+      ><i class="pi pi-arrow-left" aria-hidden="true"></i> Edit expenses</a
+    >
+  </header>
+
+  <section
+    class="status-banner"
+    [class.status-banner--warning]="remaining() < 0"
+    aria-live="polite"
+  >
+    <div class="status-icon">
+      <i
+        class="pi"
+        [class.pi-check-circle]="remaining() >= 0"
+        [class.pi-exclamation-triangle]="remaining() < 0"
+        aria-hidden="true"
+      ></i>
+    </div>
+    <div>
+      <strong>{{
+        remaining() >= 0
+          ? 'Your month is currently balanced'
+          : 'Your commitments exceed your income'
+      }}</strong>
+      <span>{{
+        remaining() >= 0
+          ? 'You have room to save, invest, or spend intentionally.'
+          : 'Review the largest commitments below to bring your plan back into balance.'
+      }}</span>
+    </div>
+  </section>
+
+  <section class="metric-grid" aria-label="Monthly summary">
+    <article class="metric-card metric-card--income">
+      <span class="metric-label">Monthly net income</span>
+      <strong>{{ income() | currency }}</strong>
+      <span class="metric-detail">Take-home pay entered on your income page</span>
+    </article>
+    <article class="metric-card metric-card--spend">
+      <span class="metric-label">Monthly commitments</span>
+      <strong>{{ totalExpenses() | currency }}</strong>
+      <span class="metric-detail"
+        >{{ expenses().length }} recurring
+        {{ expenses().length === 1 ? 'expense' : 'expenses' }}</span
+      >
+    </article>
+    <article class="metric-card metric-card--remaining">
+      <span class="metric-label">Available after bills</span>
+      <strong>{{ remaining() | currency }}</strong>
+      <span class="metric-detail">{{ formatPercent(savingsRate()) }} of income remains</span>
+    </article>
+    <article class="metric-card metric-card--focus">
+      <span class="metric-label">Largest commitment</span>
+      @if (largestExpense(); as expense) {
+        <strong>{{ expense.amount | currency }}</strong>
+        <span class="metric-detail">{{ expense.name }} · {{ expense.category }}</span>
+      } @else {
+        <strong>$0.00</strong>
+        <span class="metric-detail">Add expenses to see your focus area</span>
+      }
+    </article>
+  </section>
+
+  @if (expenses().length > 0) {
+    <section class="chart-grid">
+      <article class="panel panel--wide">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Spending profile</p>
+            <h2>Where your money goes</h2>
+          </div>
+          <span class="panel-kicker">By category</span>
+        </div>
+        <div class="bar-chart">
+          <p-chart type="bar" [data]="barChartData()" [options]="barChartOptions" />
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Distribution</p>
+            <h2>Expense mix</h2>
+          </div>
+        </div>
+        <div class="donut-chart">
+          <p-chart type="doughnut" [data]="categoryChartData()" [options]="doughnutOptions" />
+        </div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Cash flow</p>
+            <h2>Income allocation</h2>
+          </div>
+        </div>
+        <div class="donut-chart">
+          <p-chart type="doughnut" [data]="incomeChartData()" [options]="doughnutOptions" />
+        </div>
+      </article>
+    </section>
+
+    <section class="breakdown-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The detail</p>
+          <h2>Category breakdown</h2>
+        </div>
+        <span>Monthly view</span>
+      </div>
+      <div class="breakdown-list">
+        @for (category of categoryTotals(); track category[0]) {
+          <div class="breakdown-row">
+            <div class="breakdown-name">
+              <span
+                class="category-dot"
+                [style.background]="$index % 2 === 0 ? '#34d399' : '#60a5fa'"
+              ></span
+              ><strong>{{ category[0] }}</strong>
+            </div>
+            <div class="breakdown-track">
+              <span
+                [style.width.%]="totalExpenses() ? (category[1] / totalExpenses()) * 100 : 0"
+                [style.background]="$index % 2 === 0 ? '#34d399' : '#60a5fa'"
+              ></span>
+            </div>
+            <strong class="breakdown-amount">{{ category[1] | currency }}</strong>
+            <span class="breakdown-percent">{{
+              formatPercent(category[1] / totalExpenses())
+            }}</span>
+          </div>
+        }
+      </div>
+    </section>
+  } @else {
+    <section class="empty-state">
+      <div class="empty-state__icon"><i class="pi pi-chart-pie" aria-hidden="true"></i></div>
+      <p class="eyebrow">Your canvas is clear</p>
+      <h2>Add your recurring expenses to unlock your synopsis.</h2>
+      <p>
+        Your income is ready. Add a few monthly commitments and this page will map the whole month
+        for you.
+      </p>
+      <a routerLink="/expenses" class="primary-link"
+        ><i class="pi pi-plus" aria-hidden="true"></i> Add your first expense</a
+      >
+    </section>
+  }
+</main>

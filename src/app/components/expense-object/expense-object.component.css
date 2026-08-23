@@ -69,7 +69,7 @@
 
 .expense-card h2 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.125rem;
   font-weight: 700;
 }
 
@@ -143,11 +143,12 @@
 }
 
 .expense-form__actions button {
+  min-height: 2.5rem;
   padding: 0.6rem 0.8rem;
   border-radius: 0.5rem;
   cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 700;
 }
 
@@ -255,5 +256,20 @@
 
   .expense-form__split {
     grid-template-columns: 1fr;
+  }
+
+  .expense-card__topline {
+    align-items: flex-start;
+  }
+
+  .expense-card__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .expense-card__category {
+    max-width: 8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
