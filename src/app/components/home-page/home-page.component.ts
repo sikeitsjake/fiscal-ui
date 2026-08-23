@@ -18,7 +18,7 @@ import { FinanceStateService } from '../../services/finance-state.service';
 export class HomeComponent {
   // Router instance for navigation
   private router = inject(Router);
-  private financeState = inject(FinanceStateService);
+  readonly financeState = inject(FinanceStateService);
 
   // Signals for financial summary data
   monthlyPay = this.financeState.monthlyIncome;

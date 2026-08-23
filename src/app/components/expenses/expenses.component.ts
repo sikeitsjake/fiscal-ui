@@ -25,7 +25,7 @@ import { FinanceStateService } from '../../services/finance-state.service';
 export class ExpensesComponent {
   //Router for navigation
   private router = inject(Router);
-  private financeState = inject(FinanceStateService);
+  readonly financeState = inject(FinanceStateService);
 
   isAddExpenseModalOpen = false;
 

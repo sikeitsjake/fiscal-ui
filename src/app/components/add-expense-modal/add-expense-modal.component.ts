@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { Expense } from '../expense-object/expense-object.component';
 
@@ -10,6 +10,7 @@ import { Expense } from '../expense-object/expense-object.component';
   styleUrl: './add-expense-modal.component.css',
 })
 export class AddExpenseModalComponent {
+  readonly isSaving = input(false);
   expenseAdded = output<Expense>();
   closed = output<void>();
 

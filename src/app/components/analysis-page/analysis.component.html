@@ -1,4 +1,10 @@
 <main class="analysis-page app-page-shell">
+  @if (financeState.loading()) {
+    <section class="analysis-loading" role="status" aria-live="polite">
+      <span class="app-spinner" aria-hidden="true"></span>
+      Loading financial analysis...
+    </section>
+  }
   <header class="analysis-header">
     <div>
       <h1>Know where your money goes.</h1>

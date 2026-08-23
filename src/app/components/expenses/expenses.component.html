@@ -28,18 +28,26 @@
       </span>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      @for (expense of expenses(); track $index; let index = $index) {
-        <app-expense-object
-          [expense]="expense"
-          (saved)="updateExpense(index, $event)"
-          (removed)="removeExpense(index)"
-        />
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" aria-live="polite">
+      @if (financeState.loading()) {
+        <div class="expense-loading" role="status">
+          <span class="app-spinner" aria-hidden="true"></span>
+          Loading expenses...
+        </div>
+      } @else {
+        @for (expense of expenses(); track $index; let index = $index) {
+          <app-expense-object
+            [expense]="expense"
+            (saved)="updateExpense(index, $event)"
+            (removed)="removeExpense(index)"
+          />
+        }
       }
     </div>
 
     @if (isAddExpenseModalOpen) {
       <app-add-expense-modal
+        [isSaving]="financeState.saving()"
         (expenseAdded)="addExpense($event)"
         (closed)="closeAddExpenseModal()"
       />

@@ -8,9 +8,14 @@
           class="expense-card__icon-button"
           aria-label="Remove expense"
           title="Remove expense"
+          [disabled]="financeState.saving()"
           (click)="removeExpense()"
         >
-          <i class="pi pi-times" aria-hidden="true"></i>
+          @if (financeState.saving()) {
+            <span class="app-spinner" role="status" aria-label="Removing expense"></span>
+          } @else {
+            <i class="pi pi-times" aria-hidden="true"></i>
+          }
         </button>
       </div>
 
@@ -60,7 +65,13 @@
 
       <div class="expense-form__actions">
         <button type="button" class="expense-form__cancel" (click)="cancelEditing()">Cancel</button>
-        <button type="submit" class="expense-form__save">Save changes</button>
+        <button type="submit" class="expense-form__save" [disabled]="financeState.saving()">
+          @if (financeState.saving()) {
+            <span class="app-spinner" role="status" aria-label="Saving expense"></span>
+          } @else {
+            Save changes
+          }
+        </button>
       </div>
     </form>
   } @else {
@@ -81,6 +92,7 @@
           class="expense-card__icon-button"
           aria-label="Edit expense"
           title="Edit expense"
+          [disabled]="financeState.saving()"
           (click)="startEditing()"
         >
           <i class="pi pi-pencil" aria-hidden="true"></i>
@@ -90,9 +102,14 @@
           class="expense-card__icon-button expense-card__icon-button--danger"
           aria-label="Remove expense"
           title="Remove expense"
+          [disabled]="financeState.saving()"
           (click)="removeExpense()"
         >
-          <i class="pi pi-times" aria-hidden="true"></i>
+          @if (financeState.saving()) {
+            <span class="app-spinner" role="status" aria-label="Removing expense"></span>
+          } @else {
+            <i class="pi pi-times" aria-hidden="true"></i>
+          }
         </button>
       </div>
     </div>

@@ -187,6 +187,37 @@ textarea {
   outline: 2px solid rgb(52 211 153 / 0.15);
 }
 
+.app-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--fiscal-border-strong);
+  border-top-color: var(--fiscal-primary);
+  border-radius: 50%;
+  animation: app-spinner-rotate 700ms linear infinite;
+}
+
+.analysis-loading,
+.expense-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 8rem;
+  color: var(--fiscal-ink-muted);
+}
+
+.analysis-loading {
+  margin-bottom: 1.5rem;
+}
+
+@keyframes app-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .app-page-footer {
   width: min(100%, 80rem);
   min-height: 2.5rem;
