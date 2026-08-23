@@ -1,5 +1,7 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Expense } from '../components/expense-object/expense-object.component';
+import { AuthService } from './auth.service';
+import { FinanceApiService } from './finance-api.service';
 
 @Injectable({ providedIn: 'root' })
 export class FinanceStateService {
@@ -10,23 +12,54 @@ export class FinanceStateService {
   );
   readonly remainingIncome = computed(() => this.monthlyIncome() - this.totalExpenses());
 
-  setMonthlyIncome(value: number): void {
-    this.monthlyIncome.set(Number(value) || 0);
+  constructor(
+    private readonly api: FinanceApiService,
+    private readonly auth: AuthService,
+  ) {}
+
+  async load(): Promise<void> {
+    if (!this.auth.isAuthenticated()) {
+      this.monthlyIncome.set(0);
+      this.expenses.set([]);
+      return;
+    }
+
+    const finance = await this.api.getFinance();
+    this.monthlyIncome.set(finance.monthlyIncome);
+    this.expenses.set(finance.expenses);
   }
 
-  addExpense(expense: Expense): void {
-    this.expenses.update((expenses) => [...expenses, expense]);
+  async setMonthlyIncome(value: number): Promise<void> {
+    const monthlyIncome = Number(value) || 0;
+    this.monthlyIncome.set(monthlyIncome);
+    await this.api.saveBudget(monthlyIncome);
   }
 
-  updateExpense(index: number, expense: Expense): void {
+  async addExpense(expense: Expense): Promise<void> {
+    const savedExpense = await this.api.createExpense(expense);
+    this.expenses.update((expenses) => [...expenses, savedExpense]);
+  }
+
+  async updateExpense(index: number, expense: Expense): Promise<void> {
+    if (!expense.id) {
+      return;
+    }
+
+    const savedExpense = await this.api.updateExpense(expense);
     this.expenses.update((expenses) =>
       expenses.map((currentExpense, currentIndex) =>
-        currentIndex === index ? expense : currentExpense,
+        currentIndex === index ? savedExpense : currentExpense,
       ),
     );
   }
 
-  removeExpense(index: number): void {
+  async removeExpense(index: number): Promise<void> {
+    const expense = this.expenses()[index];
+    if (!expense?.id) {
+      return;
+    }
+
+    await this.api.deleteExpense(expense.id);
     this.expenses.update((expenses) =>
       expenses.filter((_, currentIndex) => currentIndex !== index),
     );

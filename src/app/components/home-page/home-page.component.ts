@@ -27,6 +27,10 @@ export class HomeComponent {
 
   clickedTester: boolean = false;
 
+  constructor() {
+    void this.financeState.load();
+  }
+
   isBringHomeFilled(): boolean {
     const value = this.monthlyPay();
     return value !== null && value !== undefined && value !== 0 && !Number.isNaN(value);
@@ -37,7 +41,7 @@ export class HomeComponent {
     return;
   }
 
-  updateMonthlyPay(value: number): void {
-    this.financeState.setMonthlyIncome(value);
+  async updateMonthlyPay(value: number): Promise<void> {
+    await this.financeState.setMonthlyIncome(value);
   }
 }

@@ -31,14 +31,16 @@ export class ExpensesComponent {
 
   expenses = this.financeState.expenses;
 
-  updateExpense(index: number, expense: Expense): void {
-    this.financeState.updateExpense(index, expense);
-    return;
+  constructor() {
+    void this.financeState.load();
   }
 
-  removeExpense(index: number): void {
-    this.financeState.removeExpense(index);
-    return;
+  async updateExpense(index: number, expense: Expense): Promise<void> {
+    await this.financeState.updateExpense(index, expense);
+  }
+
+  async removeExpense(index: number): Promise<void> {
+    await this.financeState.removeExpense(index);
   }
 
   openAddExpenseModal(): void {
@@ -51,9 +53,8 @@ export class ExpensesComponent {
     return;
   }
 
-  addExpense(expense: Expense): void {
-    this.financeState.addExpense(expense);
-    return;
+  async addExpense(expense: Expense): Promise<void> {
+    await this.financeState.addExpense(expense);
   }
 
   onClickContinue(): void {

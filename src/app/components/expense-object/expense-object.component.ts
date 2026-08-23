@@ -3,6 +3,7 @@ import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 export interface Expense {
+  id?: string;
   name: string;
   company?: string;
   amount: number;
