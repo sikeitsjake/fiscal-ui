@@ -1,8 +1,10 @@
 import { CommonModule, CurrencyPipe, DatePipe } from '@angular/common';
-import { Component, input, output, signal } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { FinanceStateService } from '../../services/finance-state.service';
 
 export interface Expense {
+  id?: string;
   name: string;
   company?: string;
   amount: number;
@@ -21,6 +23,7 @@ export interface Expense {
   styleUrl: './expense-object.component.css',
 })
 export class ExpenseObjectComponent {
+  readonly financeState = inject(FinanceStateService);
   expense = input.required<Expense>();
   saved = output<Expense>();
   removed = output<void>();

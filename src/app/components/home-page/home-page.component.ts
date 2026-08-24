@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
@@ -15,10 +15,10 @@ import { FinanceStateService } from '../../services/finance-state.service';
   templateUrl: './home-page.component.html',
   styleUrl: './home-page.component.css',
 })
-export class HomeComponent {
+export class HomeComponent implements OnDestroy {
   // Router instance for navigation
   private router = inject(Router);
-  private financeState = inject(FinanceStateService);
+  readonly financeState = inject(FinanceStateService);
 
   // Signals for financial summary data
   monthlyPay = this.financeState.monthlyIncome;
@@ -26,6 +26,12 @@ export class HomeComponent {
   annualProjection = computed(() => this.monthlyPay() * 12);
 
   clickedTester: boolean = false;
+  private incomeChanged = false;
+  private savePromise: Promise<void> | null = null;
+
+  constructor() {
+    void this.financeState.load();
+  }
 
   isBringHomeFilled(): boolean {
     const value = this.monthlyPay();
@@ -33,11 +39,35 @@ export class HomeComponent {
   }
 
   onClickContinue(): void {
-    this.router.navigate(['/expenses']);
-    return;
+    void this.leaveForExpenses();
   }
 
   updateMonthlyPay(value: number): void {
-    this.financeState.setMonthlyIncome(value);
+    this.incomeChanged = true;
+    this.financeState.updateMonthlyIncome(value);
+  }
+
+  ngOnDestroy(): void {
+    void this.saveIncomeIfChanged();
+  }
+
+  private async leaveForExpenses(): Promise<void> {
+    await this.saveIncomeIfChanged();
+    await this.router.navigate(['/expenses']);
+  }
+
+  private saveIncomeIfChanged(): Promise<void> {
+    if (!this.incomeChanged) {
+      return Promise.resolve();
+    }
+
+    if (!this.savePromise) {
+      this.savePromise = this.financeState.saveMonthlyIncome().finally(() => {
+        this.incomeChanged = false;
+        this.savePromise = null;
+      });
+    }
+
+    return this.savePromise;
   }
 }

@@ -7,13 +7,13 @@
       </div>
 
       <div class="flex items-center gap-4">
-        <button class="app-action-primary" (click)="openAddExpenseModal()">
+        <button type="button" class="app-action-primary" (click)="openAddExpenseModal()">
           <i class="pi pi-plus"></i>
           <span class="ml-1">Add expense</span>
         </button>
 
-        <a routerLink="/" class="app-action-link">
-          <i class="pi pi-arrow-left"></i> Back to Income
+        <a routerLink="/" [queryParams]="{ editIncome: true }" class="app-action-link">
+          <i class="pi pi-arrow-left"></i> Edit Income
         </a>
       </div>
     </div>
@@ -28,18 +28,27 @@
       </span>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      @for (expense of expenses(); track $index; let index = $index) {
-        <app-expense-object
-          [expense]="expense"
-          (saved)="updateExpense(index, $event)"
-          (removed)="removeExpense(index)"
-        />
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" aria-live="polite">
+      @if (financeState.loading()) {
+        <div class="expense-loading" role="status">
+          <span class="app-spinner" aria-hidden="true"></span>
+          Loading expenses...
+        </div>
+      } @else {
+        @for (expense of expenses(); track $index; let index = $index) {
+          <app-expense-object
+            [expense]="expense"
+            (saved)="updateExpense(index, $event)"
+            (removed)="removeExpense(index)"
+          />
+        }
       }
     </div>
 
-    @if (isAddExpenseModalOpen) {
+    @if (isAddExpenseModalOpen()) {
       <app-add-expense-modal
+        [isSaving]="financeState.saving()"
+        [saveError]="addExpenseError()"
         (expenseAdded)="addExpense($event)"
         (closed)="closeAddExpenseModal()"
       />

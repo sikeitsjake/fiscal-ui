@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { Expense } from '../expense-object/expense-object.component';
 
@@ -10,6 +10,8 @@ import { Expense } from '../expense-object/expense-object.component';
   styleUrl: './add-expense-modal.component.css',
 })
 export class AddExpenseModalComponent {
+  readonly isSaving = input(false);
+  readonly saveError = input<string | null>(null);
   expenseAdded = output<Expense>();
   closed = output<void>();
 
@@ -18,7 +20,7 @@ export class AddExpenseModalComponent {
   closing = signal(false);
 
   close(): void {
-    if (!this.closing()) {
+    if (!this.closing() && !this.isSaving()) {
       this.closing.set(true);
     }
   }
@@ -38,7 +40,6 @@ export class AddExpenseModalComponent {
     }
 
     this.expenseAdded.emit({ ...this.draft });
-    this.close();
   }
 
   showError(control: NgModel): boolean {

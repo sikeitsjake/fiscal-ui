@@ -1,4 +1,10 @@
 <main class="analysis-page app-page-shell">
+  @if (financeState.loading()) {
+    <section class="analysis-loading" role="status" aria-live="polite">
+      <span class="app-spinner" aria-hidden="true"></span>
+      Loading financial analysis...
+    </section>
+  }
   <header class="analysis-header">
     <div>
       <h1>Know where your money goes.</h1>
@@ -6,37 +12,16 @@
         A clear view of income, commitments, and the room left in your month.
       </p>
     </div>
-    <a routerLink="/expenses" class="back-link app-action-link"
-      ><i class="pi pi-arrow-left" aria-hidden="true"></i> Edit expenses</a
-    >
+    <div class="analysis-actions">
+      <a routerLink="/expenses" class="back-link app-action-link"
+        ><i class="pi pi-arrow-left" aria-hidden="true"></i> Edit expenses</a
+      >
+      <button type="button" class="signout-button" (click)="signOut()">
+        <i class="pi pi-sign-out" aria-hidden="true"></i>
+        <span>Sign out</span>
+      </button>
+    </div>
   </header>
-
-  <section
-    class="status-banner"
-    [class.status-banner--warning]="remaining() < 0"
-    aria-live="polite"
-  >
-    <div class="status-icon">
-      <i
-        class="pi"
-        [class.pi-check-circle]="remaining() >= 0"
-        [class.pi-exclamation-triangle]="remaining() < 0"
-        aria-hidden="true"
-      ></i>
-    </div>
-    <div>
-      <strong>{{
-        remaining() >= 0
-          ? 'Your month is currently balanced'
-          : 'Your commitments exceed your income'
-      }}</strong>
-      <span>{{
-        remaining() >= 0
-          ? 'You have room to save, invest, or spend intentionally.'
-          : 'Review the largest commitments below to bring your plan back into balance.'
-      }}</span>
-    </div>
-  </section>
 
   <section class="metric-grid" aria-label="Monthly summary">
     <article class="metric-card metric-card--income">
