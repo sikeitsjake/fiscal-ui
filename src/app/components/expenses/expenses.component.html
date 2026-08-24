@@ -1,0 +1,63 @@
+<div class="app-page-shell flex flex-col justify-between">
+  <div>
+    <div class="app-page-header flex-col sm:flex-row sm:items-center">
+      <div>
+        <h1 class="app-page-title">Monthly Expenses</h1>
+        <p class="app-page-subtitle">Break down your fixed and variable monthly costs.</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button type="button" class="app-action-primary" (click)="openAddExpenseModal()">
+          <i class="pi pi-plus"></i>
+          <span class="ml-1">Add expense</span>
+        </button>
+
+        <a routerLink="/" [queryParams]="{ editIncome: true }" class="app-action-link">
+          <i class="pi pi-arrow-left"></i> Edit Income
+        </a>
+      </div>
+    </div>
+
+    <div class="app-section-heading mb-6">
+      <div>
+        <h2 class="text-lg font-bold text-slate-100">Your expenses</h2>
+        <p>Recurring payments currently in your monthly budget.</p>
+      </div>
+      <span class="app-count-pill">
+        {{ expenses().length }} {{ expenses().length === 1 ? 'expense' : 'expenses' }}
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6" aria-live="polite">
+      @if (financeState.loading()) {
+        <div class="expense-loading" role="status">
+          <span class="app-spinner" aria-hidden="true"></span>
+          Loading expenses...
+        </div>
+      } @else {
+        @for (expense of expenses(); track $index; let index = $index) {
+          <app-expense-object
+            [expense]="expense"
+            (saved)="updateExpense(index, $event)"
+            (removed)="removeExpense(index)"
+          />
+        }
+      }
+    </div>
+
+    @if (isAddExpenseModalOpen()) {
+      <app-add-expense-modal
+        [isSaving]="financeState.saving()"
+        [saveError]="addExpenseError()"
+        (expenseAdded)="addExpense($event)"
+        (closed)="closeAddExpenseModal()"
+      />
+    }
+  </div>
+
+  <div class="app-page-footer">
+    <p-button styleClass="app-action-primary" (onClick)="onClickContinue()">
+      Get Analysis <i class="pi pi-arrow-right text-sm"></i>
+    </p-button>
+  </div>
+</div>

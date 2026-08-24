@@ -1,1 +1,340 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'primeicons/primeicons.css';
+@import 'tailwindcss';
+
+:root {
+  --fiscal-ink: #f4f7f6;
+  --fiscal-ink-muted: #9aa9a5;
+  --fiscal-ink-subtle: #71817c;
+  --fiscal-page: #0b1110;
+  --fiscal-surface: #121b19;
+  --fiscal-surface-raised: #1a2824;
+  --fiscal-border: #263631;
+  --fiscal-border-strong: #3a5049;
+  --fiscal-primary: #34d399;
+  --fiscal-primary-strong: #059669;
+  --fiscal-primary-hover: #10b981;
+  --fiscal-radius: 0.75rem;
+  --fiscal-radius-control: 0.5rem;
+  --fiscal-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--fiscal-page);
+  color: var(--fiscal-ink);
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.app-page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 2rem clamp(1rem, 4vw, 3.5rem) 2.5rem;
+  background: var(--fiscal-page);
+  color: var(--fiscal-ink);
+}
+
+.app-page-shell > div:first-child {
+  width: min(100%, 80rem);
+  flex: 1;
+  margin: 0 auto;
+}
+
+.app-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.app-page-title {
+  margin: 0;
+  color: var(--fiscal-ink);
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.app-page-subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--fiscal-ink-muted);
+  font-size: 0.9375rem;
+}
+
+.app-surface {
+  border: 1px solid var(--fiscal-border);
+  border-radius: var(--fiscal-radius);
+  background: var(--fiscal-surface);
+  box-shadow: var(--fiscal-shadow);
+}
+
+.app-action-primary,
+.app-action-secondary,
+.app-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  min-height: 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.app-action-primary {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--fiscal-primary-strong);
+  border-radius: var(--fiscal-radius-control);
+  background: var(--fiscal-primary-strong);
+  color: white;
+}
+
+.app-action-primary:hover,
+.app-action-primary:focus-visible {
+  border-color: var(--fiscal-primary-hover);
+  background: var(--fiscal-primary-hover);
+}
+
+.app-action-secondary {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--fiscal-border-strong);
+  border-radius: var(--fiscal-radius-control);
+  background: transparent;
+  color: #cbd5e1;
+}
+
+.app-action-secondary:hover,
+.app-action-secondary:focus-visible {
+  background: var(--fiscal-surface-raised);
+}
+
+.app-action-link {
+  color: var(--fiscal-primary);
+}
+
+.app-action-link:hover,
+.app-action-link:focus-visible {
+  color: #6ee7b7;
+  text-decoration: underline;
+}
+
+.app-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--fiscal-border);
+}
+
+.app-section-heading h2 {
+  margin: 0;
+  color: var(--fiscal-ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.app-section-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--fiscal-ink-muted);
+  font-size: 0.875rem;
+}
+
+.app-count-pill {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--fiscal-border);
+  border-radius: 999px;
+  background: var(--fiscal-surface);
+  color: #cbd5e1;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.app-form-control {
+  border: 1px solid var(--fiscal-border-strong);
+  border-radius: 0.5rem;
+  background: var(--fiscal-page);
+  color: var(--fiscal-ink);
+}
+
+.app-form-control:focus {
+  border-color: var(--fiscal-primary);
+  outline: 2px solid rgb(52 211 153 / 0.15);
+}
+
+.app-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--fiscal-border-strong);
+  border-top-color: var(--fiscal-primary);
+  border-radius: 50%;
+  animation: app-spinner-rotate 700ms linear infinite;
+}
+
+.analysis-loading,
+.expense-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 8rem;
+  color: var(--fiscal-ink-muted);
+}
+
+.analysis-loading {
+  margin-bottom: 1.5rem;
+}
+
+@keyframes app-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-page-footer {
+  width: min(100%, 80rem);
+  min-height: 2.5rem;
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  margin: 2.5rem auto 0;
+}
+
+.app-page-shell h1,
+.app-page-shell h2,
+.app-page-shell h3,
+.app-page-shell p {
+  font-family: inherit;
+}
+
+.app-page-shell h2 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+.app-page-shell h3 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--fiscal-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .app-page-shell {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .app-page-header {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .app-page-header > :last-child {
+    margin-top: 1.25rem;
+  }
+
+  .app-page-header > .flex {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .app-section-heading {
+    align-items: flex-start;
+  }
+
+  .app-page-footer,
+  .app-page-footer > * {
+    width: 100%;
+  }
+
+  .app-page-footer {
+    margin-top: 2rem;
+  }
+
+  .app-page-title {
+    font-size: 1.65rem;
+  }
+}
+
+@media (min-width: 1001px) {
+  .analysis-page {
+    box-sizing: border-box;
+    height: 100dvh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: hidden;
+  }
+
+  .breakdown-name {
+    min-width: 0;
+  }
+
+  .breakdown-name strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (min-width: 1001px) and (max-height: 760px) {
+  .analysis-page {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .analysis-header {
+    margin-bottom: 0.65rem;
+  }
+
+  .metric-card {
+    min-height: 96px;
+    padding: 0.8rem;
+  }
+
+  .chart-grid,
+  .breakdown-section {
+    margin-top: 0.65rem;
+  }
+
+  .bar-chart,
+  .donut-chart {
+    height: 160px;
+  }
+
+  .breakdown-list {
+    max-height: 4.5rem;
+  }
+}

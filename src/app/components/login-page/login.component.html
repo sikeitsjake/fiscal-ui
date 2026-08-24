@@ -1,0 +1,97 @@
+<main class="login-page">
+  <section class="login-panel" aria-labelledby="login-title">
+    <div class="login-brand" aria-hidden="true">
+      <span class="login-brand__mark"><i class="pi pi-chart-line"></i></span>
+      <span>Fiscal</span>
+    </div>
+
+    <div class="login-heading">
+      <p class="login-eyebrow">Your money, in focus</p>
+      <h1 id="login-title">{{ isSignUp() ? 'Create your account.' : 'Welcome back.' }}</h1>
+      <p>
+        {{
+          isSignUp()
+            ? 'Start building a clearer view of every month.'
+            : 'Sign in to pick up where you left off.'
+        }}
+      </p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="login()" novalidate>
+      <div class="login-field">
+        <label for="username">Email</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          autocomplete="email"
+          [(ngModel)]="username"
+          placeholder="you@example.com"
+          [class.login-field__input--invalid]="submitted() && !username.trim()"
+        />
+        @if (submitted() && !username.trim()) {
+          <span class="login-error">Enter your username.</span>
+        }
+      </div>
+
+      <div class="login-field">
+        <div class="login-field__label-row">
+          <label for="password">Password</label>
+          <span>Required</span>
+        </div>
+        <div class="login-password">
+          <input
+            id="password"
+            name="password"
+            [type]="showPassword() ? 'text' : 'password'"
+            [autocomplete]="isSignUp() ? 'new-password' : 'current-password'"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            [class.login-field__input--invalid]="submitted() && !password"
+          />
+          <button
+            type="button"
+            class="login-password__toggle"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            [attr.title]="showPassword() ? 'Hide password' : 'Show password'"
+            (click)="togglePassword()"
+          >
+            <i
+              class="pi"
+              [class.pi-eye-slash]="showPassword()"
+              [class.pi-eye]="!showPassword()"
+            ></i>
+          </button>
+        </div>
+        @if (submitted() && !password) {
+          <span class="login-error">Enter your password.</span>
+        }
+      </div>
+
+      @if (!isSignUp()) {
+        <label class="login-remember">
+          <input name="rememberMe" type="checkbox" [(ngModel)]="rememberMe" />
+          <span>Keep me signed in for 30 days</span>
+        </label>
+      }
+
+      @if (invalidCredentials() || message()) {
+        <p class="login-alert" role="alert">
+          <i class="pi pi-info-circle" aria-hidden="true"></i>
+          {{ message() || 'The email or password is incorrect.' }}
+        </p>
+      }
+
+      <button type="submit" class="login-submit" [disabled]="loading()">
+        {{ loading() ? 'Working...' : isSignUp() ? 'Create account' : 'Sign in' }}
+        <i class="pi pi-arrow-right" aria-hidden="true"></i>
+      </button>
+    </form>
+
+    <button type="button" class="login-mode-toggle" (click)="toggleMode()">
+      {{ isSignUp() ? 'Already have an account? Sign in' : 'Need an account? Sign up' }}
+    </button>
+
+    <p class="login-footer">A clearer view of every month.</p>
+  </section>
+</main>
