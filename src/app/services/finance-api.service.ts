@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { Expense } from '../components/expense-object/expense-object.component';
 import { AuthService } from './auth.service';
 import { API_BASE_URL } from './api-config';
@@ -10,7 +11,10 @@ interface FinanceResponse {
 
 @Injectable({ providedIn: 'root' })
 export class FinanceApiService {
-  constructor(private readonly auth: AuthService) {}
+  constructor(
+    private readonly auth: AuthService,
+    private readonly router: Router,
+  ) {}
 
   async getFinance(): Promise<{ monthlyIncome: number; expenses: Expense[] }> {
     const response = await this.request<FinanceResponse>('/finance');
@@ -62,6 +66,12 @@ export class FinanceApiService {
     });
 
     if (!response.ok) {
+      if (response.status === 401) {
+        this.auth.invalidateSession();
+        void this.router.navigate(['/login'], {
+          queryParams: { returnUrl: this.router.url },
+        });
+      }
       throw new Error('The request could not be completed.');
     }
 

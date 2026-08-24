@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
@@ -12,10 +12,12 @@ import { AuthService } from '../../services/auth.service';
 })
 export class LoginComponent {
   private readonly auth = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
   username = '';
   password = '';
+  rememberMe = false;
   readonly isSignUp = signal(false);
   readonly showPassword = signal(false);
   readonly submitted = signal(false);
@@ -46,20 +48,25 @@ export class LoginComponent {
     this.loading.set(true);
     try {
       const signedIn = this.isSignUp()
-        ? await this.auth.signUp(this.username.trim(), this.password)
-        : (await this.auth.login(this.username.trim(), this.password), true);
+        ? await this.auth.signUp(this.username.trim(), this.password, this.rememberMe)
+        : (await this.auth.login(this.username.trim(), this.password, this.rememberMe), true);
 
       if (!signedIn) {
         this.message.set('Account created, but no session was returned. Please sign in.');
         return;
       }
 
-      await this.router.navigate(['/']);
+      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      await this.router.navigateByUrl(this.isSafeReturnUrl(returnUrl) ? returnUrl! : '/');
     } catch (error) {
       this.invalidCredentials.set(true);
       this.message.set(error instanceof Error ? error.message : 'Authentication failed.');
     } finally {
       this.loading.set(false);
     }
+  }
+
+  private isSafeReturnUrl(url: string | null): url is string {
+    return !!url && url.startsWith('/') && !url.startsWith('//');
   }
 }
