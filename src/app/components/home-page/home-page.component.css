@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .app-page-shell > div > .app-surface {
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+  }
+
+  .app-page-shell > div > .app-surface > div:last-child {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .app-page-shell p-card {
+    display: block;
+    min-width: 0;
+  }
+}

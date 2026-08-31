@@ -36,6 +36,19 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Running with Docker Compose
+
+From this directory, provide the Supabase settings required by the API:
+
+```powershell
+$env:SUPABASE_URL = "https://your-project.supabase.co"
+$env:SUPABASE_KEY = "your-anon-key"
+$env:SUPABASE_SERVICE_ROLE_KEY = "your-service-role-key"
+docker compose up --build
+```
+
+The production UI is available at `http://localhost:4200/` and the API at `http://localhost:8000/`.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

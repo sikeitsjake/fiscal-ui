@@ -256,6 +256,7 @@ textarea:focus-visible {
 @media (max-width: 640px) {
   .app-page-shell {
     padding: 1.25rem 1rem 1.5rem;
+    overflow-x: hidden;
   }
 
   .app-page-header {
@@ -287,6 +288,18 @@ textarea:focus-visible {
 
   .app-page-title {
     font-size: 1.65rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-page-shell {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .app-action-primary,
+  .app-action-secondary {
+    width: 100%;
   }
 }
 
