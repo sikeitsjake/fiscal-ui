@@ -221,3 +221,13 @@
     font-size: 2rem;
   }
 }
+
+@media (max-width: 360px) {
+  .login-page {
+    padding: 0.75rem;
+  }
+
+  .login-panel {
+    padding: 1.25rem;
+  }
+}

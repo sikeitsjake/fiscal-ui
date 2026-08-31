@@ -400,3 +400,32 @@ h2 {
     overflow: visible;
   }
 }
+
+@media (max-width: 380px) {
+  .analysis-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .analysis-actions > * {
+    width: 100%;
+  }
+
+  .analysis-actions .back-link {
+    justify-content: flex-start;
+  }
+
+  .breakdown-row {
+    gap: 0.4rem 0.5rem;
+  }
+
+  .breakdown-name,
+  .breakdown-amount {
+    min-width: 0;
+  }
+
+  .breakdown-name strong,
+  .breakdown-amount {
+    overflow-wrap: anywhere;
+  }
+}

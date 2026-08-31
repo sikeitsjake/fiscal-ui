@@ -273,7 +273,13 @@
 }
 
 @media (max-width: 520px) {
+  .modal-backdrop {
+    align-items: start;
+    padding: 0.5rem;
+  }
+
   .modal {
+    width: 100%;
     padding: 1.25rem;
   }
 

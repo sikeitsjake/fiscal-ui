@@ -62,7 +62,9 @@ export class AuthService {
     });
 
     if (!response.ok) {
-      throw new Error('Authentication failed.');
+      const errorBody = (await response.json()) as { detail?: unknown };
+      const detail = typeof errorBody.detail === 'string' ? errorBody.detail : 'Authentication failed.';
+      throw new Error(detail);
     }
 
     return response.json() as Promise<AuthResponse>;

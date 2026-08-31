@@ -45,6 +45,12 @@ export class LoginComponent {
       return;
     }
 
+    if (this.password.length < 6) {
+      this.invalidCredentials.set(true);
+      this.message.set('Password must be at least 6 characters.');
+      return;
+    }
+
     this.loading.set(true);
     try {
       const signedIn = this.isSignUp()

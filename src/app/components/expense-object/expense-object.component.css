@@ -237,6 +237,7 @@
   color: #e2e8f0;
   font-size: 0.875rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .expense-card__notes {
@@ -271,5 +272,13 @@
     max-width: 8rem;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .expense-form__actions {
+    flex-direction: column-reverse;
+  }
+
+  .expense-form__actions button {
+    width: 100%;
   }
 }
